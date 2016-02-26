@@ -1,7 +1,5 @@
 # Accounts CLI Commands
 
-## Role Management
-
 ### Creating a user.
 ```
 hepdata users create me@emailprovider.com --password hello1 -a
