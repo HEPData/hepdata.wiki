@@ -21,7 +21,9 @@ To find and load all submissions not yet in HEPData. This uses the allids URL fr
 # Load all missing records.
 hepdata migrate -m True
 # Load all records updated or created in 2013.
-hepdata migrate -y 2013
+hepdata migrate -d 2013
+# Load all records updated or created since the 20th June 2016.
+hepdata migrate -d 20130620
 # Load all records from index position 5000 onwards
 hepdata migrate -s 5000
 # Load all records from index position 0 to 1000
