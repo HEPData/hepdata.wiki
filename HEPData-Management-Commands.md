@@ -7,6 +7,14 @@
 hepdata populate -i 'ins1394865,ins1311487' -rc False
 ```
 
+## Continuos Migration
+
+CeleryBeat runs every day to update or add any records that have been added to the new system. You can run the same command manually via
+
+```python
+hepdata add_or_update # this will go back to find records updated since yesterday
+hepdata add_or_update -d 20160401# will go back to find records updated since 1st April 2016 and update them.
+```
 
 ## Migrating
 
