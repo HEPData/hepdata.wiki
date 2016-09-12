@@ -4,3 +4,8 @@
 
 ### Data Representations
 1. [JSON endpoints](JSON-Endpoint)
+
+### Analysing Data in your own Environment
+[Using HEPData Content](Using-HEPData-Content)
+1. [Mathematica](Mathematica)
+2. [Python](Python)
