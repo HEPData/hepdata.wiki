@@ -2,7 +2,7 @@ Note: these are internal instructions for deployment on the CERN Openstack infra
 _Therefore, unless you're deploying HEPData.net, you may safely ignore this document._
 
 ```
-# before ssh
+# before ssh in to aiadm, then the hepdata-builder machine.
 workon hepdata
 cdvirtualenv scripts
 
