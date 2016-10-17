@@ -4,7 +4,7 @@
 # -i inspire ids to be loaded as a comma separated list, prepended with ins
 # -t should a tweet be sent to announce this record. True or False.
 # -rc should the Elastic Search index be recreated? True or False
-hepdata populate -i 'ins1394865,ins1311487' -rc False
+hepdata migrator populate -i 'ins1394865,ins1311487' -rc False
 ```
 
 ## Continuos Migration
@@ -12,8 +12,8 @@ hepdata populate -i 'ins1394865,ins1311487' -rc False
 CeleryBeat runs every day to update or add any records that have been added to the new system. You can run the same command manually via
 
 ```bash
-hepdata add_or_update # this will go back to find records updated since yesterday
-hepdata add_or_update -d 20160401# will go back to find records updated since 1st April 2016 and update them.
+hepdata migrator add_or_update # this will go back to find records updated since yesterday
+hepdata migrator add_or_update -d 20160401# will go back to find records updated since 1st April 2016 and update them.
 ```
 
 ## Migrating
@@ -27,7 +27,8 @@ To find and load all submissions not yet in HEPData. This uses the allids URL fr
 # -y The year to load records from.
 
 # Load all missing records.
-hepdata migrate -m True
+hepdata migrate -m 
+hepdata migrate --missing
 # Load all records updated or created in 2013.
 hepdata migrate -d 2013
 # Load all records updated or created since the 20th June 2016.
@@ -41,16 +42,12 @@ hepdata migrate -s 1000 -e 1500
 
 ```
 
-**Note, you will have to reindex when this loading finishes. The command runs all migrations on celery, so although it will execute immediately, it will not have loaded all files yet. You can check the status of the load by looking at the celery logs on the task nodes (in production).**
-
-``` tail -f /var/log/supervisor/celery-worker.err ```
-
 ## Unload Records
 This requires the record id, not the inspire id.
 __Unloading by inspire id will come soon.
 
 ```bash
-hepdata unload -r '1,2,3,4'
+hepdata utils unload -r '1,2,3,4'
 ```
 
 ## Load Records
@@ -58,7 +55,7 @@ hepdata unload -r '1,2,3,4'
 # -i inspire ids to be loaded as a comma separated list, prepended with ins
 # -t should a tweet be sent to announce this record. True or False.
 
-hepdata load -i 'ins1262703,...,insxxxxxxx' -t True
+hepdata utils load -i 'ins1262703,...,insxxxxxxx' -t True
 ```
 
 ## Reindexing
@@ -69,7 +66,7 @@ This command has a number of options. They are all optional however. By default 
 # -b indicates the batch size (how many records to index at a time)
 # -s indicates the start record index
 # -rc True indicates if the index should be recreated
-hepdata reindex -b 25 -s 0 -rc True
+hepdata utils reindex -b 25 -s 0 -rc True
 ```
 
 ## Test Utils
@@ -79,7 +76,7 @@ Below are a list of commands that may be used to perform some functions that are
 ### Find and remove duplicates
 
 ```bash
-hepdata find_duplicates_and_remove
+hepdata utils find_duplicates_and_remove
 ```
 
 ### Get missing records
@@ -87,7 +84,7 @@ hepdata find_duplicates_and_remove
 Check which records have yet to be loaded from the existing HEPData Instance
 
 ```bash
-hepdata get_missing_records
+hepdata migrator find_missing_records
 ```
 
 
@@ -96,25 +93,25 @@ hepdata get_missing_records
 We provide a function to go through all records in HEPData to generate the converted files. 
 
 ```bash
-hepdata prefetch_converted_files
+hepdata converter prefetch_converted_files
 ```
 
 You can specify inspire_ids to limit your creation to a set of records separated with commas.
 
 ```bash
-hepdata prefetch_converted_files -i 'ins123456,ins1221111'
+hepdata converter prefetch_converted_files -i 'ins123456,ins1221111'
 ```
 
 By default, we won't try to recreate already downloaded files, but sometimes you may wish to do this.
 Just add the _-f True_ flag to the command.
 
 ```bash
-hepdata prefetch_converted_files -i 'ins123456,ins1221111' -f True
+hepdata converter prefetch_converted_files -i 'ins123456,ins1221111' -f True
 ```
 
 Finally, you may wish to only generate certain formats. This can be specified through targets.
 By default we create the ROOT, YODA, and CSV outputs.
 
 ```bash
-hepdata prefetch_converted_files -i 'ins123456,ins1221111' -f True -t 'root,yoda'
+hepdata converter prefetch_converted_files -i 'ins123456,ins1221111' -f True -t 'root,yoda'
 ```
