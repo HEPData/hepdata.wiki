@@ -7,7 +7,7 @@
 hepdata migrator populate -i 'ins1394865,ins1311487' -rc False
 ```
 
-## Continuos Migration
+## Continuous Migration
 
 CeleryBeat runs every day to update or add any records that have been added to the new system. You can run the same command manually via
 
@@ -54,8 +54,10 @@ hepdata utils unload -r '1,2,3,4'
 ```bash
 # -i inspire ids to be loaded as a comma separated list, prepended with ins
 # -t should a tweet be sent to announce this record. True or False.
+# -url overrides default base URL of YAML format from old HepData site.
 
 hepdata utils load -i 'ins1262703,...,insxxxxxxx' -t True
+hepdata utils load -i 'ins825040' -url 'http://hepdata.cedar.ac.uk/h2test/view/{0}/yaml'
 ```
 
 ## Reindexing
