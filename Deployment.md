@@ -1,8 +1,28 @@
-Note: these are internal instructions for deployment on the CERN Openstack infrastructure. 
+Note: these are internal instructions for deployment on the CERN OpenStack infrastructure.
+
 _Therefore, unless you're deploying HEPData.net, you may safely ignore this document._
 
+# Running tests locally
+
+It's good practice to check that the tests pass locally before pushing to GitHub.  You first need to create a local database called `hepdata_test`, then the command can be found in the `.travis.yaml` file:
 ```
-# before ssh in to aiadm, then the hepdata-builder machine.
+py.test tests -k 'not tests/e2e'
+```
+You can then push to the `master` branch on GitHub.  The local tests can interfere with the index, so you might need to run `hepdata utils reindex` locally after running the tests to recover your original records.  Check that the tests pass on Travis for the `master` branch on GitHub.
+
+# Pushing to the `production` branch
+
+The `production` branch is used for deployment.  To synchronise with the `master` branch, repeat the following steps locally:
+```
+git rebase master production
+git push
+git checkout master
+```
+
+# Deploying via hepdata-builder1
+
+First `ssh` to `aiadm.cern.ch`, then to `root@hepdata-builder1`.
+```
 workon hepdata
 cdvirtualenv scripts
 
@@ -10,3 +30,4 @@ fab update
 fab build
 fab -u <user_name> -I deploy
 ```
+You can also `stop` and `start` as well as `deploy`.
