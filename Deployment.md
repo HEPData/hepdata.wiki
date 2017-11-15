@@ -35,3 +35,7 @@ You can also `stop` and `start` as well as `deploy`.
 # Debugging online
 
 There are some bugs that are difficult or impossible to reproduce locally, therefore debugging online is necessary.  This can be done by editing the source code directly on the web servers.  Any changes will be overwritten when the code is deployed.  First `ssh` to `aiadm.cern.ch`, then to `root@hepdata-web1` or `root@hepdata-web2`.  The source code is in the `/opt/hepdata/src/hepdata` directory.  Files need to be edited on both machines `hepdata-web1` and `hepdata-web2`, then the updated `.pyc` files can be generated from the edited `.py` files using `supervisorctl restart gunicorn`, before taking some action from a web browser directed at the `hepdata.net` site.  Log files can be found in the `/var/log/supervisor` directory.
+
+# Celery
+
+Celery is used for tasks such as sending emails and registering DOIs with DataCite.  The log files can be found as `/var/log/supervisor/celery-worker.err` on `hepdata-task1` or `hepdata-task2`.  Generally tasks are completed within at most a few seconds of being received.  If tasks are received but are held in the queue, you might need to restart the Celery daemon using `supervisorctl restart celeryd` on `hepdata-task1` or `hepdata-task2`.
