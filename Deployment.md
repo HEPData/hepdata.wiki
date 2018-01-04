@@ -39,3 +39,18 @@ There are some bugs that are difficult or impossible to reproduce locally, there
 # Celery
 
 Celery is used for tasks such as sending emails and registering DOIs with DataCite.  The log files can be found as `/var/log/supervisor/celery-worker.err` on `hepdata-task1` or `hepdata-task2`.  Generally tasks are completed within at most a few seconds of being received.  If tasks are received but are held in the queue, you might need to restart the Celery daemon using `supervisorctl restart celeryd` on `hepdata-task1` or `hepdata-task2`.
+
+# hepdata-converter
+
+The converter software runs as a Docker container currently deployed on a CERN OpenStack cluster called `hepdata-converter-2018` created on 3rd January 2018.  See some documentation at http://clouddocs.web.cern.ch/clouddocs/containers/ .  To gain access to the cluster, log in to https://openstack.cern.ch with your personal CERN account and select the "GS HepData critical power" project.  (Clusters can be created via the web interface at https://openstack.cern.ch/project/clusters .)  Select "API Access", then "DOWNLOAD OPENSTACK RC FILE", then "OPENSTACK RC FILE (IDENTITY API V3)".  SSH to `lxplus-cloud.cern.ch` and copy the file, then do e.g. `source hepdata-openrc.sh` and enter your CERN password.  Then do `openstack coe cluster config hepdata-converter-2018 > env.sh`.  These steps only need to be done once.
+
+Subsequently, just log in to `lxplus-cloud.cern.ch` and do `. env.sh` to set up the Docker environment, then you can use normal Docker commands to manage the container, e.g.
+```
+docker ps
+docker pull hepdata/hepdata-converter-ws
+docker run --restart=always -d --name=hepdata_converter -p 0.0.0.0:80:5000 hepdata/hepdata-converter-ws hepdata-converter-ws
+docker restart db1ec55cb69e
+docker stop db1ec55cb69e
+docker rm db1ec55cb69e
+```
+The Docker container will be accessible within CERN from the URL http://188.184.65.191 .  This URL is specified in the `config.py` file of the main HEPData code.
