@@ -40,6 +40,10 @@ There are some bugs that are difficult or impossible to reproduce locally, there
 
 Celery is used for tasks such as sending emails and registering DOIs with DataCite.  The log files can be found as `/var/log/supervisor/celery-worker.err` on `hepdata-task1` or `hepdata-task2`.  Generally tasks are completed within at most a few seconds of being received.  If tasks are received but are held in the queue, you might need to restart the Celery daemon using `supervisorctl restart celeryd` on `hepdata-task1` or `hepdata-task2`.
 
+# EOS daemon
+
+The hepdata.net site can occasionally go down or tables fail to load, and redeploying doesn't fix the problem.  It might be necessary to restart the EOS daemon on `hepdata-web1` and `hepdata-web2` with `service eosd restart`.
+
 # hepdata-converter
 
 The converter software runs as a Docker container currently deployed on a CERN OpenStack cluster called `hepdata-converter-2018` created on 3rd January 2018.  See some documentation at http://clouddocs.web.cern.ch/clouddocs/containers/ .  To gain access to the cluster, log in to https://openstack.cern.ch with your personal CERN account and select the "GS HepData critical power" project.  (Clusters can be created via the web interface at https://openstack.cern.ch/project/clusters .)  Select "API Access", then "DOWNLOAD OPENSTACK RC FILE", then "OPENSTACK RC FILE (IDENTITY API V3)".  SSH to `lxplus-cloud.cern.ch` and copy the file, then do e.g. `source hepdata-openrc.sh` and enter your CERN password.  Then do `openstack coe cluster config hepdata-converter-2018 > env.sh`.  These steps only need to be done once.
