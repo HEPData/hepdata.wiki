@@ -40,9 +40,33 @@ There are some bugs that are difficult or impossible to reproduce locally, there
 
 Celery is used for tasks such as sending emails and registering DOIs with DataCite.  The log files can be found as `/var/log/supervisor/celery-worker.err` on `hepdata-task1` or `hepdata-task2`.  Generally tasks are completed within at most a few seconds of being received.  If tasks are received but are held in the queue, you might need to restart the Celery daemon using `supervisorctl restart celeryd` on `hepdata-task1` or `hepdata-task2`.
 
-# EOS daemon
+# CERN EOS disk
 
 The hepdata.net site can occasionally go down or tables fail to load, and redeploying doesn't fix the problem.  It might be necessary to restart the EOS daemon on `hepdata-web1` and `hepdata-web2` with `service eosd restart`.
+
+Check the quota with `eos root://eospublic.cern.ch quota /eos/hepdata` on any of the `hepdata-*` machines.  Note that there is a quota on both disk space (currently up to a maximum of 5 TB) and number of files (currently up to a maximum of 2 million).
+
+# Managing secrets
+
+[Secrets](https://configdocs.web.cern.ch/configdocs/secrets/) such as passwords can be accessed from `aiadm.cern.ch` via the `tbag` command (see `man tbag` or `tbag -h` for help).  Here are some basic commands:
+```
+# Show all keys for the hepdata hostgroup:
+tbag showkeys --hg hepdata
+
+# Show the secret with key MY_PASSWORD:
+tbag show MY_PASSWORD --hg hepdata
+
+# Set the secret with key MY_PASSWORD:
+tbag set MY_PASSWORD --hg hepdata
+```
+
+# Monitoring
+
+Service status can only be monitored from inside the CERN network, e.g. by starting Firefox from `lxplus.cern.ch`:
+```
+ssh lxplus.cern.ch firefox https://hepdata-monitor1.cern.ch/nagios/cgi-bin/status.cgi
+```
+The user name (`MONITOR_USER`) and password (`MONITOR_PASS`) can be obtained using `tbag` as described above.
 
 # hepdata-converter
 
