@@ -82,3 +82,11 @@ docker stop db1ec55cb69e
 docker rm db1ec55cb69e
 ```
 The Docker container will be accessible within CERN from the URL http://188.184.65.191 .  This URL is specified in the `config.py` file of the main HEPData code.
+
+# Domain name and email forwarding
+
+The hepdata.net domain name is registered with [names.co.uk](https://www.names.co.uk) until 15/12/2024, when it will need to be renewed.  Log in to [names.co.uk](https://www.names.co.uk) with either `NAMESCO_USERNAME` or `NAMESCO_ACCOUNT_REFERENCE` and `NAMESCO_PASSWORD` obtained using `tbag`.  The DNS settings can be changed, e.g. to specify the IP address (`188.184.64.140`) associated with the hepdata.net domain name.  Email forwarding is provided from `*@hepdata.net` email addresses and the recipient (currently the HEPData Project Manager) can also be changed.  There was recently (11/04/2018) a problem where the forwarding IP address (`85.233.160.23`) was listed by [Spamhaus](https://www.spamhaus.org/query/ip/85.233.160.23) resulting in bounced emails to `*@hepdata.net` addresses; contact [names.co.uk](https://www.names.co.uk) support if this happens again.
+
+# Email delivery
+
+We currently send email using a free plan from [SMTP2GO](https://www.smtp2go.com), which allows 1000 emails per month and has a rate limit of 25 emails per hour.  Log in to [SMTP2GO](https://www.smtp2go.com) with email address `info@hepdata.net` and password given by `MAIL_PASSWORD` obtained using `tbag` to see details of emails sent.
