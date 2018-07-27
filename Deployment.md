@@ -91,6 +91,10 @@ The Docker container will be accessible within CERN from the URL http://188.184.
 
 The hepdata.net domain name is registered with [names.co.uk](https://www.names.co.uk) until 15/12/2024, when it will need to be renewed.  Log in to [names.co.uk](https://www.names.co.uk) with either `NAMESCO_USERNAME` or `NAMESCO_ACCOUNT_REFERENCE` and `NAMESCO_PASSWORD` obtained using `tbag`.  The DNS settings can be changed, e.g. to specify the IP address (`188.184.64.140`) associated with the hepdata.net domain name.  Email forwarding is provided from `*@hepdata.net` email addresses and the recipient (currently the HEPData Project Manager) can also be changed.  There was recently (11/04/2018) a problem where the forwarding IP address (`85.233.160.23`) was listed by [Spamhaus](https://www.spamhaus.org/query/ip/85.233.160.23) resulting in bounced emails to `*@hepdata.net` addresses; contact [names.co.uk](https://www.names.co.uk) support if this happens again.
 
+# SSL certificate
+
+The SSL certificate is registered with [Gandi](https://www.gandi.net) until 05/08/2020, when it will need to be renewed.  It was last renewed on 27/07/2018.  Log in to [Gandi.net](https://www.gandi.net) with `GANDI_USERNAME` and `GANDI_PASSWORD` obtained using `tbag`.  Check the status of the SSL certificate at https://www.ssllabs.com/ssltest/analyze.html?d=hepdata.net .  Gandi is a paid, but inexpensive, service, e.g. 20.40 EUR for an SSL certificate for two years.  In the longer term, we could consider moving to the free [Let's Encrypt](https://letsencrypt.org) service, which would need to be integrated with the Puppet configuration using the Certbot ACME client (see  https://forge.puppet.com/puppet/letsencrypt ).
+
 # Email delivery
 
 We currently send email using a free plan from [SMTP2GO](https://www.smtp2go.com), which allows 1000 emails per month and has a rate limit of 25 emails per hour.  Log in to [SMTP2GO](https://www.smtp2go.com) with email address `info@hepdata.net` and password given by `MAIL_PASSWORD` obtained using `tbag` to see details of emails sent.
