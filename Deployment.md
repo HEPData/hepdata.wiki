@@ -98,3 +98,11 @@ The SSL certificate is registered with [Gandi](https://www.gandi.net) until 05/0
 # Email delivery
 
 We currently send email using a free plan from [SMTP2GO](https://www.smtp2go.com), which allows 1000 emails per month and has a rate limit of 25 emails per hour.  Log in to [SMTP2GO](https://www.smtp2go.com) with email address `info@hepdata.net` and password given by `MAIL_PASSWORD` obtained using `tbag` to see details of emails sent.
+
+# Database access
+
+The [PostgreSQL](http://www.postgresql.org/) (version 9.6) database is provided by CERN's [Database On Demand](https://cern.ch/DBOnDemand) service.  Backups are made every 24 hours.  The database instance is not reachable outside the CERN network.  To access the database from `aiadm.cern.ch`, do:
+```
+psql -d hepdata -h dbod-hepdata.cern.ch -p 6603 -U admin
+```
+and enter the password given by `POSTGRES_DB_PASSWORD` obtained using `tbag`.
