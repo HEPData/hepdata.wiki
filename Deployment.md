@@ -97,7 +97,9 @@ The SSL certificate is registered with [Gandi](https://www.gandi.net) until 05/0
 
 # Email delivery
 
-We currently send email using a free plan from [SMTP2GO](https://www.smtp2go.com), which allows 1000 emails per month and has a rate limit of 25 emails per hour.  Log in to [SMTP2GO](https://www.smtp2go.com) with email address `info@hepdata.net` and password given by `MAIL_PASSWORD` obtained using `tbag` to see details of emails sent.
+We originally sent email using a free plan from [SMTP2GO](https://www.smtp2go.com), which allows 1000 emails per month and has a rate limit of 25 emails per hour.  Log in to [SMTP2GO](https://www.smtp2go.com) with email address `info@hepdata.net` and password given by `MAIL_PASSWORD` obtained using `tbag` to see details of emails sent.  At the start of September 2018, the limit of 1000 emails was reached for the first time and we temporarily moved to a paid plan with a limit of 2000 emails per month.
+
+On 13th September 2018, we changed the mail server from `mail.smtp2go.com` to `cernmx.cern.ch`.  The latter is the [anonymous mail gateway](https://espace.cern.ch/mmmservices-help/ManagingYourMailbox/Security/Pages/AnonymousPosting.aspx) available from inside the CERN network.  `hepdata-task1` and `hepdata-task2` have been added as trusted machines by CERN IT.
 
 # Database access
 
