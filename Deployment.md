@@ -36,6 +36,12 @@ You can also `stop` and `start` as well as `deploy`.
 
 There are some bugs that are difficult or impossible to reproduce locally, therefore debugging online is necessary.  This can be done by editing the source code directly on the web servers.  Any changes will be overwritten when the code is deployed.  First `ssh` to `aiadm.cern.ch`, then to `root@hepdata-web1` or `root@hepdata-web2`.  The source code is in the `/opt/hepdata/src/hepdata` directory.  Files need to be edited on both machines `hepdata-web1` and `hepdata-web2`, then the updated `.pyc` files can be generated from the edited `.py` files using `supervisorctl restart gunicorn`, before taking some action from a web browser directed at the `hepdata.net` site.  Log files can be found in the `/var/log/supervisor` directory.
 
+To avoid the need to simultaneously edit files on both machines, one of the two web servers can be temporarily disabled from the load balancer machine:
+```
+root@hepdata-lb1$ echo 'disable server ssl_hepdata_production_app/hepdata-web2.cern.ch' | nc -U /var/lib/haproxy/stats
+```
+then after debugging on `hepdata-web1` (for example), the same command should be run with `disable` replaced by `enable`.  Note that disabling both web servers will bring the site down.
+
 # Celery
 
 Celery is used for tasks such as sending emails and registering DOIs with DataCite.  The log files can be found as `/var/log/supervisor/celery-worker.err` on `hepdata-task1` or `hepdata-task2`.  Generally tasks are completed within at most a few seconds of being received.  If tasks are received but are held in the queue, you might need to restart the Celery daemon using `supervisorctl restart celeryd` on `hepdata-task1` or `hepdata-task2`.
@@ -99,7 +105,7 @@ The SSL certificate is registered with [Gandi](https://www.gandi.net) until 05/0
 
 We originally sent email using a free plan from [SMTP2GO](https://www.smtp2go.com), which allows 1000 emails per month and has a rate limit of 25 emails per hour.  Log in to [SMTP2GO](https://www.smtp2go.com) with email address `info@hepdata.net` and password given by `MAIL_PASSWORD` obtained using `tbag` to see details of emails sent.  At the start of September 2018, the limit of 1000 emails was reached for the first time and we temporarily moved to a paid plan with a limit of 2000 emails per month.
 
-On 13th September 2018, we changed the mail server from `mail.smtp2go.com` to `cernmx.cern.ch`.  The latter is the [anonymous mail gateway](https://espace.cern.ch/mmmservices-help/ManagingYourMailbox/Security/Pages/AnonymousPosting.aspx) available from inside the CERN network.  `hepdata-task1` and `hepdata-task2` have been added as trusted machines by CERN IT.
+On 13th September 2018, we changed the mail server from `mail.smtp2go.com` to `cernmx.cern.ch`.  The latter is the [anonymous mail gateway](https://espace.cern.ch/mmmservices-help/ManagingYourMailbox/Security/Pages/AnonymousPosting.aspx) available from inside the CERN network.  The HEPData code itself sends email via Celery tasks from either `hepdata-task1` or `hepdata-task2`, which have been added as trusted machines by CERN IT.  Email is also sent by Invenio (using Flask-Mail) from the `hepdata-web1` or `hepdata-web2` machines: either `MAIL_USERNAME` (set in `config.py` or `MAIL_PASSWORD` (set via the `tbag` command) needs to be an empty string to prevent Flask-Mail trying to log in to the mail server (giving an authentication exception).
 
 # Database access
 
