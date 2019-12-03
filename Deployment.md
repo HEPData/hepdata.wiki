@@ -50,6 +50,8 @@ Celery is used for tasks such as sending emails and registering DOIs with DataCi
 
 The hepdata.net site can occasionally go down or tables fail to load, and redeploying doesn't fix the problem.  It might be necessary to restart the EOS daemon on `hepdata-web1` and `hepdata-web2` with `service eosd restart`.
 
+If the `/eos/hepdata/` disk is still completely inaccessible from the `hepdata-*` machines, there might be a global problem with the EOSPUBLIC disk.  Check https://cern.service-now.com/service-portal/ssb.do for any relevant service incidents and wait for them to be resolved.
+
 Check the quota with `eos root://eospublic.cern.ch quota /eos/hepdata` on any of the `hepdata-*` machines.  Note that there is a quota on both disk space (currently up to a maximum of 5 TB) and number of files (currently up to a maximum of 4 million).
 
 The EOS [recycle bin](http://eos-docs.web.cern.ch/eos-docs/configuration/recyclebin.html) allows deleted files to be recovered.  Check the (global) quota with `eos root://eospublic.cern.ch recycle` (currently 2.20 PB with a lifetime of 30 days).  Unfortunately, there is no per-directory quota for `/eos/hepdata`.  There was recently (13/07/2018) an incident where the global quota was filled, preventing files from being deleted by the HEPData web application.  A directory subtree can be removed from the recycle bin policy by contacting CERN IT.  List files contained in the recycle bin with `eos root://eospublic.cern.ch recycle ls` and purge them with `eos root://eospublic.cern.ch recycle purge`.  Check `eos root://eospublic.cern.ch recycle help` for further information such as how to restore a deleted file.
