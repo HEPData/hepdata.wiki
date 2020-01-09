@@ -4,11 +4,8 @@ _Therefore, unless you're deploying HEPData.net, you may safely ignore this docu
 
 # Running tests locally
 
-It's good practice to check that the tests pass locally before pushing to GitHub.  You first need to create a local database called `hepdata_test`, then the command can be found in the `.travis.yaml` file:
-```
-py.test tests -k 'not tests/e2e'
-```
-You can then push to the `master` branch on GitHub.  The local tests can interfere with the index, so you might need to run `hepdata utils reindex` locally after running the tests to recover your original records.  Check that the tests pass on Travis for the `master` branch on GitHub.
+It's good practice to check that the tests pass locally before pushing to GitHub.  You first need to create a local database called `hepdata_test`, follow the [instructions](https://hepdata.readthedocs.io/en/latest/installation.html#running-the-tests) to run the tests, including the end-to-end tests using Selenium.
+You can then push to the `master` branch on GitHub.  Check that the tests pass on Travis for the `master` branch on GitHub.
 
 # Pushing to the `production` branch
 
@@ -92,6 +89,7 @@ docker run --restart=always -d --name=hepdata_converter -p 0.0.0.0:80:5000 hepda
 docker restart db1ec55cb69e
 docker stop db1ec55cb69e
 docker rm db1ec55cb69e
+docker exec -it db1ec55cb69e bash
 ```
 The Docker container will be accessible within CERN from the URL http://188.184.65.191 .  This URL is specified in the `config.py` file of the main HEPData code.
 
