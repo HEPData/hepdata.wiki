@@ -10,7 +10,7 @@ You can then push to the `master` branch on GitHub.  Check that the tests pass o
 # Pushing to the `production` branch
 
 The `production` branch is used for deployment.  To synchronise with the `master` branch, repeat the following steps locally:
-```
+```bash
 git rebase master production
 git push
 git checkout master
@@ -19,7 +19,9 @@ git checkout master
 # Deploying via hepdata-builder1
 
 First `ssh` to `aiadm.cern.ch`, then to `root@hepdata-builder1`.
-```
+
+If any secrets have been updated using `tbag` (see below) or the [Puppet configuration](https://gitlab.cern.ch/ai/it-puppet-hostgroup-hepdata/tree/master) has changed, first run `puppet agent --test` to pull the latest catalog.  Then run the following commands:
+```bash
 workon hepdata
 cdvirtualenv scripts
 
@@ -34,7 +36,7 @@ You can also `stop` and `start` as well as `deploy`.
 There are some bugs that are difficult or impossible to reproduce locally, therefore debugging online is necessary.  This can be done by editing the source code directly on the web servers.  Any changes will be overwritten when the code is deployed.  First `ssh` to `aiadm.cern.ch`, then to `root@hepdata-web1` or `root@hepdata-web2`.  The source code is in the `/opt/hepdata/src/hepdata` directory.  Files need to be edited on both machines `hepdata-web1` and `hepdata-web2`, then the updated `.pyc` files can be generated from the edited `.py` files using `supervisorctl restart gunicorn`, before taking some action from a web browser directed at the `hepdata.net` site.  Log files can be found in the `/var/log/supervisor` directory.
 
 To avoid the need to simultaneously edit files on both machines, one of the two web servers can be temporarily disabled from the load balancer machine:
-```
+```bash
 root@hepdata-lb1$ echo 'disable server ssl_hepdata_production_app/hepdata-web2.cern.ch' | nc -U /var/lib/haproxy/stats
 ```
 then after debugging on `hepdata-web1` (for example), the same command should be run with `disable` replaced by `enable`.  Note that disabling both web servers will bring the site down.
@@ -56,7 +58,7 @@ The EOS [recycle bin](http://eos-docs.web.cern.ch/eos-docs/configuration/recycle
 # Managing secrets
 
 [Secrets](https://configdocs.web.cern.ch/configdocs/secrets/) such as passwords can be accessed from `aiadm.cern.ch` via the `tbag` command (see `man tbag` or `tbag -h` for help).  Here are some basic commands:
-```
+```bash
 # Show all keys for the hepdata hostgroup:
 tbag showkeys --hg hepdata
 
@@ -70,7 +72,7 @@ tbag set MY_PASSWORD --hg hepdata
 # Monitoring
 
 Service status can only be monitored from inside the CERN network, e.g. by starting Firefox from `lxplus.cern.ch`:
-```
+```bash
 ssh lxplus.cern.ch firefox https://hepdata-monitor1.cern.ch/nagios/cgi-bin/status.cgi
 ```
 The user name (`MONITOR_USER`) and password (`MONITOR_PASS`) can be obtained using `tbag` as described above.
@@ -82,7 +84,7 @@ The [hepdata-converter-docker](https://github.com/HEPData/hepdata-converter-dock
 The Docker container for the `hepdata/hepdata-converter-ws` image is currently deployed on a CERN OpenStack cluster called `hepdata-converter-2018` created on 3rd January 2018.  See some documentation at http://clouddocs.web.cern.ch/clouddocs/containers/ .  To gain access to the cluster, log in to https://openstack.cern.ch with your personal CERN account and select the "GS HepData critical power" project.  (Clusters can be created via the web interface at https://openstack.cern.ch/project/clusters .)  Select "API Access", then "DOWNLOAD OPENSTACK RC FILE", then "OPENSTACK RC FILE (IDENTITY API V3)".  SSH to `lxplus-cloud.cern.ch` and copy the file, then do e.g. `source hepdata-openrc.sh` and enter your CERN password.  Then do `openstack coe cluster config hepdata-converter-2018 > env.sh`.  These steps only need to be done once.
 
 Subsequently, just log in to `lxplus-cloud.cern.ch` and do `. env.sh` to set up the Docker environment, then you can use normal Docker commands to manage the container, e.g.
-```
+```bash
 docker ps
 docker pull hepdata/hepdata-converter-ws
 docker run --restart=always -d --name=hepdata_converter -p 0.0.0.0:80:5000 hepdata/hepdata-converter-ws hepdata-converter-ws
@@ -110,7 +112,7 @@ On 13th September 2018, we changed the mail server from `mail.smtp2go.com` to `c
 # Database access
 
 The [PostgreSQL](http://www.postgresql.org/) (version 9.6) database is provided by CERN's [Database On Demand](https://cern.ch/DBOnDemand) service.  Backups are made every 24 hours.  The database instance is not reachable outside the CERN network.  To access the database from `aiadm.cern.ch`, do:
-```
+```bash
 psql -d hepdata -h dbod-hepdata.cern.ch -p 6603 -U admin
 ```
 and enter the password given by `POSTGRES_DB_PASSWORD` obtained using `tbag`.
